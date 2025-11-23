@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guía de Ciberseguridad + Cuestionario + Chatbot — GitHub Pages</title>
+  <meta name="description" content="Sitio educativo sobre ciberseguridad con un cuestionario interactivo y un chatbot simple. Listo para publicar en GitHub Pages (github.io)."/>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#9aa7b2;--accent:#06b6d4;--glass:rgba(255,255,255,0.03)}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#071126 0%, #081226 100%);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,'Helvetica Neue',Arial;color:#e6eef6}
+    .container{max-width:1100px;margin:28px auto;padding:24px}
+    header{display:flex;align-items:center;gap:16px}
+    header h1{margin:0;font-size:1.6rem}
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:20px;margin-top:18px}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.6);}
+    h2{margin:0 0 10px 0}
+    p{color:var(--muted);line-height:1.55}
+    ul{color:var(--muted)}
+    .small{font-size:0.9rem;color:var(--muted)}
+
+    /* Quiz styles */
+    .question{margin-bottom:14px;padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)}
+    .options{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+    .option{background:var(--glass);padding:10px;border-radius:8px;cursor:pointer;border:1px solid rgba(255,255,255,0.03)}
+    .option:hover{border-color:var(--accent);transform:translateY(-2px)}
+    .btn{display:inline-block;padding:10px 14px;border-radius:8px;background:var(--accent);color:#012;cursor:pointer;border:none}
+
+    /* Chatbot */
+    .chat{display:flex;flex-direction:column;height:620px}
+    .messages{flex:1;overflow:auto;padding:12px;gap:10px;display:flex;flex-direction:column}
+    .msg{max-width:85%;padding:10px;border-radius:10px}
+    .user{align-self:flex-end;background:#123040}
+    .bot{align-self:flex-start;background:#082232}
+    .chat-input{display:flex;gap:8px;padding-top:8px}
+    input[type=text]{flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+
+    footer{margin-top:18px;color:var(--muted);font-size:0.85rem}
+    pre{background:#061018;padding:10px;border-radius:8px;overflow:auto}
+    @media (max-width:980px){.grid{grid-template-columns:1fr;}.chat{height:360px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44'><rect rx='8' width='44' height='44' fill='%2306b6d4'/><text x='50%' y='57%' font-size='22' font-family='Arial' text-anchor='middle' fill='%23001212'>CY</text></svg>" alt="logo" style="width:44px;height:44px;border-radius:8px"/>
+      <div>
+        <h1>Guía práctica de Ciberseguridad + Cuestionario + Chatbot</h1>
+        <div class="small">Un sitio estático listo para publicar en GitHub Pages (index.html). Contenido educativo y herramientas interactivas.</div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <main>
+        <section class="card" id="info">
+          <h2>1. ¿Qué es la ciberseguridad?</h2>
+          <p>La ciberseguridad es el conjunto de prácticas, procesos y tecnologías diseñadas para proteger sistemas, redes, programas y datos de ataques, accesos no autorizados, daño o robo. Incluye prevención, detección, respuesta y recuperación frente a incidentes.</p>
+
+          <h3>Principios clave</h3>
+          <ul>
+            <li><strong>Confidencialidad</strong>: asegurar que la información sólo la accedan quienes deben.</li>
+            <li><strong>Integridad</strong>: garantizar que los datos no se alteren sin autorización.</li>
+            <li><strong>Disponibilidad</strong>: mantener servicios y datos accesibles cuando se necesiten.</li>
+            <li><strong>Autenticidad</strong> y <strong>no repudio</strong>: asegurar identidad y responsabilidad.</li>
+          </ul>
+
+          <h3>Tipos de amenazas</h3>
+          <ul>
+            <li>Malware (virus, troyanos, ransomware)</li>
+            <li>Phishing y ingeniería social</li>
+            <li>Exploits y vulnerabilidades (0-days)</li>
+            <li>APT (amenazas persistentes avanzadas)</li>
+            <li>Denegación de servicio (DDoS)</li>
+            <li>Insider threats (amenazas internas)</li>
+          </ul>
+
+          <h3>Buenas prácticas básicas</h3>
+          <ul>
+            <li>Usar contraseñas largas y un gestor de contraseñas.</li>
+            <li>Activar 2FA/MFA en cuentas críticas.</li>
+            <li>Mantener software y sistemas actualizados.</li>
+            <li>Hacer backups regulares (y probar restauraciones).</li>
+            <li>Limitar privilegios y aplicar el principio de menor privilegio.</li>
+            <li>Encriptar datos sensibles en tránsito y en reposo.</li>
+            <li>Formación en seguridad y simulacros de phishing.</li>
+          </ul>
+
+          <h3>Herramientas comunes</h3>
+          <ul>
+            <li>Antivirus/EDR, firewalls, IDS/IPS</li>
+            <li>VPN y gestores de claves</li>
+            <li>Escáneres de vulnerabilidades (Nessus, OpenVAS)</li>
+            <li>Herramientas de respuesta a incidentes (SIEM, Elastic Stack)</li>
+          </ul>
+
+          <h3>Marco de trabajo y normativas</h3>
+          <p class="small">Ejemplos: ISO 27001, NIST CSF, GDPR (protección de datos), PCI-DSS (tarjetas de pago). La adopción depende del sector y la exposición al riesgo.</p>
+        </section>
+
+        <section class="card" id="quiz">
+          <h2>2. Cuestionario interactivo (10 preguntas)</h2>
+          <div id="quiz-container"></div>
+          <div style="margin-top:12px">
+            <button class="btn" id="submit-quiz">Enviar respuestas</button>
+            <button class="btn" id="reset-quiz" style="background:#334155">Reiniciar</button>
+            <div id="quiz-result" style="margin-top:10px" class="small"></div>
+          </div>
+        </section>
+
+        <section class="card" id="resources" style="margin-top:14px">
+          <h2>3. Recursos y formación</h2>
+          <ul>
+            <li>Plataformas: TryHackMe, Hack The Box, Cybrary</li>
+            <li>Certificaciones: CompTIA Security+, CEH, CISSP, OSCP</li>
+            <li>Lectura: NIST SP 800-series, OWASP Top 10</li>
+            <li>Práctica: laboratorios locales, máquinas virtuales, CTFs</li>
+          </ul>
+          <p class="small">Consejo: combina teoría, práctica en entornos controlados y participación en comunidades para avanzar.</p>
+        </section>
+      </main>
+
+      <aside>
+        <div class="card">
+          <h2>Chatbot de ayuda rápida</h2>
+          <div class="chat" role="region" aria-label="Chatbot de ciberseguridad">
+            <div id="messages" class="messages"></div>
+            <div class="chat-input">
+              <input id="user-input" type="text" placeholder="Escribe tu pregunta... ejemplo: ¿qué es ransomware?"/>
+              <button id="send" class="btn">Enviar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h2>Cómo publicar en GitHub Pages</h2>
+          <ol class="small">
+            <li>Crea un repositorio llamado <code>TUUSUARIO.github.io</code> o usa la rama <code>gh-pages</code> en un repo de proyecto.</li>
+            <li>Pon este archivo como <code>index.html</code> en la raíz del repo.</li>
+            <li>Haz push y espera unos minutos; tu sitio estará en <code>https://TUUSUARIO.github.io</code>.</li>
+          </ol>
+          <p class="small">Si prefieres un proyecto (no sitio de usuario), crea la rama <code>gh-pages</code> o activa GitHub Pages en la configuración del repo apuntando a la rama y carpeta raíz.</p>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="small card" style="margin-top:20px">
+      <strong>Personaliza:</strong> puedes editar preguntas, respuestas y los textos del chatbot directamente en el archivo. Este sitio es totalmente cliente-side (HTML/CSS/JS), no necesita servidor.
+    </footer>
+  </div>
+
+  <script>
+    /* ---------- Datos del cuestionario ---------- */
+    const quizData = [
+      {q: "¿Qué significa la triada CIA en ciberseguridad?", a:["Confidencialidad, Integridad, Disponibilidad","Control, Investigación, Autenticidad","Confianza, Integración, Acceso","Cifrado, Integridad, Autenticación"], correct:0},
+      {q: "¿Cuál es la mejor definición de phishing?", a:["Un tipo de malware","Correo electrónico engañoso para robar credenciales","Un firewall avanzado","Una técnica de encriptación"], correct:1},
+      {q: "¿Qué es ransomware?", a:["Un tipo de firewall","Software que cifra datos y exige rescate","Un escáner de vulnerabilidades","Un protocolo de red"], correct:1},
+      {q: "¿Qué práctica reduce el riesgo de cuentas comprometidas?", a:["Reusar contraseñas en múltiples sitios","Desactivar actualizaciones","Usar MFA/2FA","Compartir credenciales con soporte técnico"], correct:2},
+      {q: "¿Qué herramienta está pensada para encontrar vulnerabilidades en aplicaciones web?", a:["OWASP ZAP","Excel","Photoshop","VLC"], correct:0},
+      {q: "¿Cuál es el objetivo de un IDS/IPS?", a:["Monitorear y/o bloquear actividad maliciosa en la red","Aumentar la velocidad de internet","Encriptar discos duros","Gestionar contraseñas"], correct:0},
+      {q: "¿Qué documento es una referencia para controles de seguridad y gestión de riesgos?", a:["NIST SP 800","Manual de usuario de Windows","RFC 792","ISO 9001"], correct:0},
+      {q: "¿Qué es un exploit?", a:["Un tipo de backup","Un código que aprovecha una vulnerabilidad","Una herramienta de edición de video","Un estándar de encriptación"], correct:1},
+      {q: "¿Qué significa 'principio de menor privilegio'?", a:["Todos tienen acceso a todo","Dar a los usuarios sólo los permisos necesarios","Privilegios ilimitados para administradores","Evitar contraseñas"], correct:1},
+      {q: "¿Cuál es una buena práctica ante un incidente de seguridad?", a:["Ignorarlo","Apagar todos los sistemas y no registrar nada","Seguir un plan de respuesta a incidentes y registrar evidencia","Publicar todo en redes sociales"], correct:2}
+    ];
+
+    /* ---------- Renderizar quiz ---------- */
+    const quizContainer = document.getElementById('quiz-container');
+    function renderQuiz(){
+      quizContainer.innerHTML = '';
+      quizData.forEach((item, idx)=>{
+        const qDiv = document.createElement('div'); qDiv.className='question';
+        qDiv.innerHTML = `<strong>Pregunta ${idx+1}.</strong> <div style='margin-top:6px'>${item.q}</div>`;
+        const opts = document.createElement('div'); opts.className='options';
+        item.a.forEach((opt,i)=>{
+          const b = document.createElement('div'); b.className='option';
+          b.tabIndex=0; b.dataset.q=idx; b.dataset.opt=i;
+          b.innerText = opt;
+          b.addEventListener('click', ()=> selectOption(idx,i,b));
+          opts.appendChild(b);
+        });
+        qDiv.appendChild(opts);
+        quizContainer.appendChild(qDiv);
+      });
+    }
+    const answers = Array(quizData.length).fill(null);
+    function selectOption(q, opt, elem){
+      // deseleccionar anteriores
+      document.querySelectorAll(`.option[data-q='${q}']`).forEach(n=>n.style.outline='');
+      elem.style.outline='2px solid rgba(6,182,212,0.25)';
+      answers[q]=opt;
+    }
+    document.getElementById('submit-quiz').addEventListener('click', ()=>{
+      let missing = answers.filter(x=>x===null).length;
+      if(missing>0){ if(!confirm(`Faltan ${missing} preguntas. ¿Deseas enviar igual?`)) return; }
+      let score=0;
+      quizData.forEach((it,i)=>{ if(answers[i]===it.correct) score++; });
+      const percent = Math.round(score/quizData.length*100);
+      document.getElementById('quiz-result').innerText = `Tu puntaje: ${score}/${quizData.length} (${percent}%).`;
+      // marcar respuestas
+      quizData.forEach((it,i)=>{
+        document.querySelectorAll(`.option[data-q='${i}']`).forEach(el=>{
+          const opt = Number(el.dataset.opt);
+          el.style.border='1px solid rgba(255,255,255,0.03)';
+          if(opt===it.correct) el.style.background='linear-gradient(90deg, rgba(6,182,212,0.06), transparent)';
+          if(answers[i]!==null && opt===answers[i] && answers[i]!==it.correct) el.style.background='linear-gradient(90deg, rgba(220,38,38,0.06), transparent)';
+        });
+      });
+    });
+    document.getElementById('reset-quiz').addEventListener('click', ()=>{
+      for(let i=0;i<answers.length;i++) answers[i]=null;
+      renderQuiz(); document.getElementById('quiz-result').innerText='';
+    });
+    renderQuiz();
+
+    /* ---------- Chatbot simple (cliente) ---------- */
+    const messages = document.getElementById('messages');
+    function appendMsg(text, who='bot'){
+      const d = document.createElement('div'); d.className='msg '+(who==='user'?'user':'bot'); d.innerText = text; messages.appendChild(d); messages.scrollTop = messages.scrollHeight;
+    }
+    appendMsg('Hola 👋 — soy el asistente de ciberseguridad. Pregúntame sobre conceptos, buenas prácticas o el cuestionario.');
+
+    function botAnswer(input){
+      const q = input.toLowerCase();
+      // saludos
+      if(/\b(hola|buenas|buenas tardes|buenos dias|saludos)\b/.test(q)) return '¡Hola! ¿En qué tema de ciberseguridad te puedo ayudar? (ej: ransomware, MFA, backups)';
+      if(/\b(ransom|ransomware)\b/.test(q)) return 'Ransomware: malware que cifra archivos y exige rescate. Respuesta: aislar, no pagar inmediatamente, contactar incident response y restaurar desde backups verificados.';
+      if(/\b(phish|phishing)\b/.test(q)) return 'Phishing= correos/links falsos que buscan credenciales. Buenas prácticas: verificar remitente, no clicar enlaces, activar 2FA y usar autenticación por hardware cuando sea posible.';
+      if(/\b(mfa|2fa|autenticaci[oó]n)\b/.test(q)) return 'MFA/2FA añade una segunda prueba de identidad (SMS, app autenticadora, llave FIDO). Es una de las medidas más efectivas para proteger cuentas.';
+      if(/\b(copia|backup|respaldo)\b/.test(q)) return 'Hacer backups regulares, almacenarlos offline o en regiones separadas y probar restauraciones. Mantén al menos una copia fuera de línea (air-gapped) contra ransomware.';
+      if(/\b(contraseñ|password)\b/.test(q)) return 'Usa contraseñas largas únicas y un gestor de contraseñas. Habilita MFA y evita preguntas de seguridad débiles.';
+      if(/\b(owasp|web|aplicaci[oó]n)\b/.test(q)) return 'Revisa OWASP Top 10 para riesgos de aplicaciones web (inj. SQL, XSS, etc.). Implementa validación y saneamiento en servidor, y WAF si es necesario.';
+      if(/\b(certif|certificaci[oó]n|cursos)\b/.test(q)) return 'Si buscas certificaciones, considera CompTIA Security+ para bases, CEH para pentesting básico, CISSP para gestión y OSCP para pruebas ofensivas prácticas.';
+      if(/\b(quiz|pregunta|cuestionario)\b/.test(q)) return 'El cuestionario tiene 10 preguntas. Puedes responderlas en la sección "Cuestionario" y presionar "Enviar respuestas" para ver tu puntaje.';
+      if(/\b(recursos|aprender|practicar)\b/.test(q)) return 'Plataformas recomendadas: TryHackMe, Hack The Box, CTFtime. Lee NIST SP 800 y OWASP Top 10 para fundamentos.';
+      if(/\b(ayuda|ayudame|no entiendo)\b/.test(q)) return 'Cuéntame qué no entiendes y te doy una explicación simple y pasos prácticos.';
+      // fallback: intenta responder relacionando palabras clave
+      const keywords = ['malware','vulnerab','ddos','intrusion','firewall','siem','encript','phish','mfa','backup'];
+      for(const k of keywords) if(q.includes(k)) return 'Puedo darte una explicación sobre "'+k+'". ¿Quieres definición, ejemplos o mitigaciones?';
+      return "Lo siento, no entendí exactamente. Puedo: explicar un concepto, dar buenas prácticas, o guiarte en el cuestionario. Ej: 'explica ransomware'";
+    }
+
+    document.getElementById('send').addEventListener('click', ()=>{
+      const v = document.getElementById('user-input').value.trim(); if(!v) return;
+      appendMsg(v,'user'); document.getElementById('user-input').value='';
+      setTimeout(()=>{ appendMsg(botAnswer(v),'bot'); }, 350);
+    });
+    document.getElementById('user-input').addEventListener('keydown', (e)=>{ if(e.key==='Enter') document.getElementById('send').click(); });
+
+    /* Nota: este chatbot es cliente-side y no usa IA en la nube. Si quieres integrarlo con OpenAI o un backend, necesitarás una clave y un servidor para no exponer la API key en el navegador. */
+  </script>
+</body>
+</html>
